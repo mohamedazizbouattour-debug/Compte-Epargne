@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Compte d'epargne</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<main>
+  <h1>Compte d'epargne</h1>
+  <p>Projet de finance</p>
+
+  {% for categorie, message in get_flashed_messages(with_categories=true) %}
+    <p class="message">{{ message }}</p>
+  {% endfor %}
+
+  <h2>1. Taux annuel</h2>
+  <form action="{{ url_for('modifier_taux') }}" method="post">
+    <label for="taux">Taux (%)</label>
+    <input id="taux" name="taux" type="number" min="0" max="100" step="0.01" value="{{ taux }}" required>
+    <button type="submit">Enregistrer</button>
+  </form>
+
+  <h2>2. Calendrier et jours feries</h2>
+  <form action="{{ url_for('calendrier') }}" method="post" class="calendrier">
+    <p>Si une date de valeur tombe un jour ferie, un dimanche, elle est repoussee automatiquement au premier jour ouvrable suivant, pour les versements comme pour les retraits.</p>
+    <label for="feries">Autres jours feries (fetes religieuses / decisions exceptionnelles), un par ligne AAAA-MM-JJ :</label>
+    <textarea id="feries" name="feries" rows="4" placeholder="2026-05-27&#10;2026-05-28">{{ feries_texte }}</textarea>
+    <button type="submit">Enregistrer le calendrier</button>
+  </form>
+  <p>Le samedi est ouvrable, sauf s'il est lui-meme un jour ferie.</p>
+  <p>Feries fixes : 01/01, 20/03, 09/04, 01/05, 25/07, 13/08, 15/10, 17/12.</p>
+  <p>Les dates des fetes lunaires doivent etre confirmees et saisies manuellement. La date saisie est la date de valeur demandee ; elle est automatiquement decalee si necessaire.</p>
+  <p><strong>Important :</strong> les jours feries et dimanches ne sont pas supprimes du calcul des interets : les jours calendaires ecoules sont toujours comptes.</p>
+
+  <h2>3. Nouvelle operation</h2>
+  <form action="{{ url_for('ajouter') }}" method="post">
+    <label for="type">Type</label>
+    <select id="type" name="type" {% if cloture %}disabled{% endif %}>
+      <option value="versement">Versement</option>
+      <option value="retrait">Retrait</option>
+    </select>
+    <label for="montant">Montant (DT)</label>
+    <input id="montant" name="montant" type="number" min="0.001" step="0.001" required {% if cloture %}disabled{% endif %}>
+    <label for="date">Date de valeur demandee</label>
+    <input id="date" name="date" type="date" required {% if cloture %}disabled{% endif %}>
+    <button type="submit" {% if cloture %}disabled{% endif %}>Ajouter</button>
+  </form>
+  <p>Les dates doivent etre dans l'ordre chronologique. Commencer par un versement.</p>
+
+  <h2>4. Releve des operations</h2>
+  <div class="tableau">
+    <table>
+      <thead><tr>
+        <th>Date demandee</th><th>Date valeur effective</th><th>Operation</th><th>Montant (DT)</th><th>Solde (DT)</th><th>Jours</th><th>Taux (%)</th><th>Interet (DT)</th>
+      </tr></thead>
+      <tbody>
+      {% for ligne in resultat.lignes %}
+        <tr>
+          <td>{% set saisie = ligne.date_operation if ligne.date_operation is defined else ligne.date %}{{ saisie[8:10] }}/{{ saisie[5:7] }}/{{ saisie[:4] }}</td>
+          <td>{{ ligne.date[8:10] }}/{{ ligne.date[5:7] }}/{{ ligne.date[:4] }}</td>
+          <td>{{ ligne.operation }}</td>
+          <td>{{ '%.3f'|format(ligne.montant) }}</td>
+          <td>{{ '%.3f'|format(ligne.solde) }}</td>
+          <td>{{ ligne.jours }}</td>
+          <td>{{ '%.2f'|format(ligne.taux) }}</td>
+          <td>{{ '%.3f'|format(ligne.interet) }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="8">Aucune operation.</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+  <h2>5. Resultat</h2>
+  <p><strong>Solde actuel : {{ '%.3f'|format(resultat.solde) }} DT</strong></p>
+  <p>Interets bruts : {{ '%.3f'|format(resultat.interets_bruts) }} DT</p>
+  <p>Retenue (20 %) : {{ '%.3f'|format(resultat.retenues) }} DT</p>
+  <p>Interets nets capitalises : {{ '%.3f'|format(resultat.interets_nets) }} DT</p>
+  <p>Interets en attente : {{ '%.3f'|format(resultat.encours) }} DT</p>
+
+  <h2>6. Cloture</h2>
+  {% if cloture %}
+    <p>Compte cloture le {{ cloture[8:10] }}/{{ cloture[5:7] }}/{{ cloture[:4] }}.</p>
+  {% else %}
+    <form action="{{ url_for('cloturer') }}" method="post">
+      <label for="date_cloture">Date de cloture</label>
+      <input id="date_cloture" name="date_cloture" type="date" required>
+      <button type="submit">Cloturer</button>
+    </form>
+  {% endif %}
+  <form action="{{ url_for('recommencer') }}" method="post">
+    <button type="submit">Recommencer</button>
+  </form>
+  <p class="note">Calcul : annee de 360 jours, retenue de 20 % et capitalisation trimestrielle. Une date de valeur non ouvrable est repoussee au prochain jour ouvrable.</p>
+</main>
+</body>
+</html>
