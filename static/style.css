@@ -1,22 +1,241 @@
-/* Interface volontairement simple : noir et blanc seulement. */
-body { font-family: Arial, sans-serif; color: #000; background: #fff; margin: 0; line-height: 1.5; }
-main { max-width: 950px; margin: 30px auto; padding: 0 18px 35px; }
-h1 { font-size: 27px; margin-bottom: 0; }
-h2 { font-size: 19px; margin-top: 30px; border-bottom: 1px solid #000; padding-bottom: 5px; }
-form { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 12px 0; }
-label { font-weight: bold; }
-input, select, button { font: inherit; padding: 7px; border: 1px solid #000; color: #000; background: #fff; border-radius: 0; }
-button { cursor: pointer; }
-button:hover { text-decoration: underline; }
-button:disabled, input:disabled, select:disabled { opacity: .5; cursor: not-allowed; }
-.tableau { overflow-x: auto; }
-table { width: 100%; border-collapse: collapse; font-size: 14px; }
-th, td { border: 1px solid #000; padding: 8px; text-align: left; white-space: nowrap; }
-.message { border: 1px solid #000; padding: 8px; }
-.note { font-size: 12px; margin-top: 30px; }
-@media (max-width: 600px) { form { align-items: stretch; flex-direction: column; } form > * { width: 100%; box-sizing: border-box; } }
 
-.calendrier {display: block;}
-.calendrier label {display: block; font-weight: normal; margin: 10px 0;}
-.calendrier textarea {display: block; box-sizing: border-box; width: min(100%, 500px); padding: 8px; font: inherit; border: 1px solid #000;}
-.calendrier input[type=checkbox] {width: auto;}
+/* ===== STYLE GENERAL ===== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 40px 20px;
+    background: #f5f5f3;
+    color: #222;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* ===== CONTENEUR PRINCIPAL ===== */
+
+.container,
+main {
+    max-width: 1050px;
+    margin: 0 auto;
+}
+
+/* ===== TITRES ===== */
+
+h1 {
+    font-size: 27px;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+    margin: 0 0 8px;
+}
+
+h2 {
+    font-size: 18px;
+    font-weight: 600;
+    margin: 0 0 20px;
+}
+
+h3 {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+p {
+    color: #666;
+}
+
+/* ===== SECTIONS ===== */
+
+section,
+.card,
+.panel,
+form {
+    background: #fff;
+    border: 1px solid #dedede;
+    border-radius: 4px;
+    padding: 25px;
+    margin-bottom: 22px;
+}
+
+/* Eviter les cadres doubles */
+section form,
+.card form,
+.panel form {
+    border: none;
+    padding: 0;
+    margin: 0;
+}
+
+/* ===== CHAMPS ===== */
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #ccc;
+    background: white;
+    color: #222;
+    border-radius: 3px;
+    font: inherit;
+    margin-bottom: 15px;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: #333;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    width: auto;
+    margin-right: 6px;
+    accent-color: #222;
+}
+
+/* ===== BOUTONS ===== */
+
+button,
+input[type="submit"],
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border: 1px solid #222;
+    background: #222;
+    color: white;
+    border-radius: 3px;
+    font: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s;
+}
+
+button:hover,
+input[type="submit"]:hover,
+.btn:hover {
+    background: #444;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ===== TABLEAU FINANCIER ===== */
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    font-size: 13px;
+    margin-top: 15px;
+}
+
+thead {
+    background: #efefef;
+}
+
+th {
+    padding: 13px 12px;
+    border-bottom: 2px solid #333;
+    text-align: left;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+tbody tr:hover {
+    background: #f8f8f8;
+}
+
+td:last-child,
+th:last-child {
+    text-align: right;
+}
+
+table td {
+    font-variant-numeric: tabular-nums;
+}
+
+/* ===== RESULTATS ===== */
+
+.resultat,
+.result,
+.solde,
+.summary {
+    background: #fff;
+    border: 1px solid #ccc;
+    border-left: 4px solid #222;
+    border-radius: 3px;
+    padding: 20px;
+    margin: 20px 0;
+}
+
+.resultat strong,
+.result strong,
+.solde strong {
+    font-size: 20px;
+}
+
+/* ===== MESSAGES ===== */
+
+.error,
+.erreur {
+    border: 1px solid #aaa;
+    padding: 12px;
+    background: #fafafa;
+    margin: 12px 0;
+}
+
+.success,
+.succes {
+    border: 1px solid #bbb;
+    padding: 12px;
+    background: #fafafa;
+    margin: 12px 0;
+}
+
+/* ===== MOBILE ===== */
+
+@media (max-width: 700px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    section,
+    .card,
+    .panel,
+    form {
+        padding: 16px;
+    }
+
+    h1 {
+        font-size: 23px;
+    }
+
+    table {
+        font-size: 12px;
+    }
+
+    th,
+    td {
+        padding: 8px;
+    }
+}
