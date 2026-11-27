@@ -1,16 +1,19 @@
 
-/* =====================================
-   COMPTE D'EPARGNE - DESIGN PROFESSIONNEL
-   ===================================== */
+/* ==========================================
+   COMPTE D'EPARGNE
+   STYLE 7 - DOCUMENT FINANCIER INTERACTIF
+   ========================================== */
 
 :root {
-    --fond: #f4f5f6;
-    --blanc: #ffffff;
-    --texte: #202428;
-    --secondaire: #697078;
-    --bordure: #e3e5e8;
-    --noir: #202428;
+    --papier: #ffffff;
+    --fond: #eeedea;
+    --texte: #202020;
+    --gris: #707070;
+    --ligne: #d7d5d0;
+    --clair: #f7f6f3;
 }
+
+/* BASE */
 
 * {
     box-sizing: border-box;
@@ -18,122 +21,138 @@
 
 body {
     margin: 0;
-    padding: 45px 24px;
+    padding: 48px 24px;
     background: var(--fond);
     color: var(--texte);
     font-family: "Segoe UI", Arial, sans-serif;
     font-size: 14px;
-    line-height: 1.6;
+    line-height: 1.65;
 }
 
-/* CONTENEUR */
+/* DOCUMENT CENTRAL */
 
-.container,
-main {
-    width: 100%;
-    max-width: 1120px;
+main,
+.container {
+    max-width: 1100px;
     margin: 0 auto;
 }
 
-/* TITRE PRINCIPAL */
+/* EN-TETE */
 
 h1 {
-    font-size: 32px;
-    letter-spacing: -1px;
-    font-weight: 650;
-    margin: 0 0 8px;
+    margin: 0 0 12px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 36px;
+    font-weight: 400;
+    letter-spacing: -0.8px;
+    line-height: 1.2;
 }
 
 h1 + p {
-    color: var(--secondaire);
-    font-size: 14px;
+    color: var(--gris);
+    font-size: 13px;
     margin-bottom: 35px;
 }
 
-/* SECTIONS */
-
-section,
-.card,
-.panel {
-    background: var(--blanc);
-    border: 1px solid var(--bordure);
-    border-radius: 10px;
-    padding: 28px;
-    margin: 24px 0;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.025);
-}
+/* TITRES DE SECTIONS */
 
 h2 {
-    font-size: 18px;
-    font-weight: 650;
-    letter-spacing: -0.3px;
-    margin: 0 0 22px;
-    padding-bottom: 14px;
-    border-bottom: 1px solid var(--bordure);
+    margin: 0 0 24px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #333;
+    font-family: Georgia, serif;
+    font-size: 22px;
+    font-weight: 400;
 }
 
 h3 {
     font-size: 15px;
     font-weight: 600;
+    margin: 20px 0 12px;
+}
+
+/* BLOCS DU DOCUMENT */
+
+section,
+.card,
+.panel {
+    background: var(--papier);
+    border: 1px solid var(--ligne);
+    padding: 32px 36px;
+    margin-bottom: 22px;
+    border-radius: 2px;
 }
 
 /* FORMULAIRES */
 
 form {
-    background: var(--blanc);
-    padding: 22px;
-    margin: 14px 0 22px;
-    border: 1px solid var(--bordure);
-    border-radius: 8px;
+    background: var(--papier);
+    border: 1px solid var(--ligne);
+    padding: 28px 32px;
+    margin-bottom: 22px;
 }
+
+/* Formulaires deja places dans une section */
 
 section form,
 .card form,
 .panel form {
-    padding: 0;
+    background: transparent;
     border: none;
+    padding: 0;
     margin: 0;
 }
 
 label {
     display: block;
-    font-size: 12px;
-    font-weight: 650;
-    margin-bottom: 7px;
-    color: #454b51;
+    margin: 0 0 7px;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #555;
 }
+
+/* CHAMPS */
 
 input,
 select,
 textarea {
+    display: block;
     width: 100%;
-    min-height: 42px;
-    padding: 10px 13px;
-    border: 1px solid #d6d9dc;
-    border-radius: 6px;
-    background: white;
+    min-height: 43px;
+    padding: 11px 12px;
+    margin-bottom: 19px;
+    background: #fff;
     color: var(--texte);
-    font-family: inherit;
+    border: 1px solid #c9c7c2;
+    border-radius: 0;
+    font: inherit;
     font-size: 14px;
-    margin-bottom: 16px;
-    transition: border-color 0.15s,
-                box-shadow 0.15s;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
     outline: none;
-    border-color: #555;
-    box-shadow: 0 0 0 3px rgba(0,0,0,0.06);
+    border-color: #222;
+    box-shadow: inset 0 -1px 0 #222;
 }
 
-input[type="radio"],
-input[type="checkbox"] {
+input::placeholder,
+textarea::placeholder {
+    color: #999;
+}
+
+/* CASES A COCHER */
+
+input[type="checkbox"],
+input[type="radio"] {
+    display: inline-block;
     width: auto;
     min-height: auto;
-    margin-right: 7px;
-    accent-color: var(--noir);
+    margin: 0 7px 0 0;
+    accent-color: #222;
 }
 
 /* BOUTONS */
@@ -143,135 +162,185 @@ input[type="submit"],
 .btn {
     display: inline-block;
     width: auto;
-    min-height: 42px;
-    padding: 10px 20px;
-    background: var(--noir);
+    min-height: 43px;
+    padding: 11px 22px;
+    background: #242424;
     color: white;
+    border: 1px solid #242424;
+    border-radius: 0;
     font-family: inherit;
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 600;
-    border: 1px solid var(--noir);
-    border-radius: 6px;
+    letter-spacing: 0.4px;
     cursor: pointer;
-    transition: background 0.15s,
-                transform 0.15s;
+    transition: background 0.15s ease;
 }
 
 button:hover,
 input[type="submit"]:hover,
 .btn:hover {
-    background: #42474c;
-}
-
-button:active {
-    transform: translateY(1px);
+    background: #454545;
 }
 
 button:disabled {
-    opacity: .45;
+    opacity: 0.45;
     cursor: not-allowed;
 }
 
-/* TABLEAU */
+/* TABLEAU BANCAIRE */
 
 table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 13px;
     background: white;
-    margin-top: 18px;
+    margin: 22px 0;
+    font-size: 12px;
 }
 
 thead {
-    background: #f6f7f8;
+    background: var(--clair);
 }
 
 th {
-    padding: 15px 13px;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: .5px;
-    color: #616970;
+    padding: 14px 12px;
+    border-top: 1px solid #333;
+    border-bottom: 1px solid #333;
+    font-size: 10px;
     font-weight: 700;
-    border-bottom: 1px solid #dfe2e5;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
     text-align: left;
+    color: #444;
 }
 
 td {
-    padding: 15px 13px;
-    border-bottom: 1px solid #eceeef;
+    padding: 13px 12px;
+    border-bottom: 1px solid #e7e5e1;
+    vertical-align: middle;
     font-variant-numeric: tabular-nums;
 }
 
+tbody tr:nth-child(even) {
+    background: #fafaf8;
+}
+
 tbody tr:hover {
-    background: #fafafa;
+    background: #f1f0ed;
 }
 
 tbody tr:last-child td {
-    border-bottom: none;
+    border-bottom: 1px solid #333;
 }
 
-/* RESULTATS */
+/* COLONNES NUMERIQUES */
+
+td.num,
+th.num,
+td.numeric,
+th.numeric {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+/* RECAPITULATIF FINANCIER */
 
 .resultat,
 .result,
 .summary,
 .solde {
-    margin-top: 22px;
-    padding: 24px;
-    background: #f9fafb;
-    border: 1px solid #e2e4e6;
-    border-radius: 8px;
+    background: var(--clair);
+    border: 1px solid var(--ligne);
+    border-top: 2px solid #222;
+    padding: 24px 28px;
+    margin: 24px 0;
+    border-radius: 0;
 }
 
 .resultat strong,
 .result strong,
-.solde strong {
-    font-size: 22px;
-    letter-spacing: -.5px;
+.solde strong,
+.summary strong {
+    font-family: Georgia, serif;
+    font-size: 25px;
+    font-weight: 400;
+    letter-spacing: -0.5px;
 }
 
-/* TEXTES ET MESSAGES */
+/* TEXTES SECONDAIRES */
 
 p {
-    margin-top: 7px;
+    margin-top: 8px;
 }
 
 small,
-.muted {
-    color: var(--secondaire);
+.muted,
+.help-text {
+    color: var(--gris);
+    font-size: 12px;
 }
 
+/* MESSAGES */
+
 .error,
-.erreur,
+.erreur {
+    padding: 14px 18px;
+    margin: 15px 0;
+    background: #f8f7f5;
+    border: 1px solid #bcb8b2;
+    border-left: 3px solid #333;
+}
+
 .success,
 .succes {
-    margin: 16px 0;
-    padding: 13px 16px;
-    background: #fafafa;
-    border: 1px solid var(--bordure);
-    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 15px 0;
+    background: #f8f7f5;
+    border: 1px solid var(--ligne);
+}
+
+/* SEPARATEURS */
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--ligne);
+    margin: 30px 0;
+}
+
+/* LIENS */
+
+a {
+    color: #222;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+a:hover {
+    color: #666;
 }
 
 /* MOBILE */
 
 @media (max-width: 768px) {
     body {
-        padding: 20px 12px;
+        padding: 14px;
     }
 
     h1 {
-        font-size: 25px;
+        font-size: 29px;
+    }
+
+    h2 {
+        font-size: 20px;
     }
 
     section,
     .card,
     .panel {
-        padding: 18px;
+        padding: 20px 16px;
     }
 
     form {
-        padding: 16px;
+        padding: 20px 16px;
     }
 
     table {
@@ -280,10 +349,50 @@ small,
 
     th,
     td {
-        padding: 10px 7px;
+        padding: 9px 6px;
     }
 
     button {
-        width: 100%;
+        max-width: 100%;
+    }
+}
+
+/* IMPRESSION DU RELEVE */
+
+@media print {
+    body {
+        background: white;
+        padding: 0;
+        color: black;
+    }
+
+    main,
+    .container {
+        max-width: 100%;
+    }
+
+    section,
+    .card,
+    .panel {
+        border: none;
+        padding: 15px 0;
+        box-shadow: none;
+    }
+
+    button,
+    input[type="submit"] {
+        display: none;
+    }
+
+    table {
+        page-break-inside: auto;
+    }
+
+    tr {
+        page-break-inside: avoid;
+    }
+
+    thead {
+        display: table-header-group;
     }
 }
