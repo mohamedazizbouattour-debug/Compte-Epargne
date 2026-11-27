@@ -24,16 +24,12 @@
 
   <h2>2. Calendrier et jours feries</h2>
   <form action="{{ url_for('calendrier') }}" method="post" class="calendrier">
-    <p>Si une date de valeur tombe un jour ferie, un dimanche, elle est repoussee automatiquement au premier jour ouvrable suivant, pour les versements comme pour les retraits.</p>
     <label for="feries">Autres jours feries (fetes religieuses / decisions exceptionnelles), un par ligne AAAA-MM-JJ :</label>
     <textarea id="feries" name="feries" rows="4" placeholder="2026-05-27&#10;2026-05-28">{{ feries_texte }}</textarea>
     <button type="submit">Enregistrer le calendrier</button>
   </form>
   <p>Le samedi est ouvrable, sauf s'il est lui-meme un jour ferie.</p>
   <p>Feries fixes : 01/01, 20/03, 09/04, 01/05, 25/07, 13/08, 15/10, 17/12.</p>
-  <p>Les dates des fetes lunaires doivent etre confirmees et saisies manuellement. La date saisie est la date de valeur demandee ; elle est automatiquement decalee si necessaire.</p>
-  <p><strong>Important :</strong> les jours feries et dimanches ne sont pas supprimes du calcul des interets : les jours calendaires ecoules sont toujours comptes.</p>
-
   <h2>3. Nouvelle operation</h2>
   <form action="{{ url_for('ajouter') }}" method="post">
     <label for="type">Type</label>
