@@ -1,103 +1,99 @@
 
-/* ==========================================
-   COMPTE D'EPARGNE
-   STYLE 7 - DOCUMENT FINANCIER INTERACTIF
-   ========================================== */
+/* COMPTE D'EPARGNE - DARK BANKING */
 
 :root {
-    --papier: #ffffff;
-    --fond: #eeedea;
-    --texte: #202020;
-    --gris: #707070;
-    --ligne: #d7d5d0;
-    --clair: #f7f6f3;
+    --bg: #101113;
+    --panel: #1c1d21;
+    --input: #25262b;
+    --border: #35363b;
+    --text: #f1f1f2;
+    --muted: #a1a1aa;
+    --accent: #e7e7e9;
 }
-
-/* BASE */
 
 * {
     box-sizing: border-box;
 }
 
-body {
-    margin: 0;
-    padding: 48px 24px;
-    background: var(--fond);
-    color: var(--texte);
-    font-family: "Segoe UI", Arial, sans-serif;
-    font-size: 14px;
-    line-height: 1.65;
+html {
+    color-scheme: dark;
 }
 
-/* DOCUMENT CENTRAL */
+body {
+    margin: 0;
+    padding: 40px 24px;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* STRUCTURE */
 
 main,
 .container {
-    max-width: 1100px;
+    max-width: 1150px;
     margin: 0 auto;
 }
 
-/* EN-TETE */
+header {
+    margin-bottom: 30px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--border);
+}
 
 h1 {
-    margin: 0 0 12px;
-    font-family: Georgia, "Times New Roman", serif;
-    font-size: 36px;
-    font-weight: 400;
+    margin: 0 0 6px;
+    color: #fff;
+    font-size: 30px;
+    font-weight: 600;
     letter-spacing: -0.8px;
-    line-height: 1.2;
 }
-
-h1 + p {
-    color: var(--gris);
-    font-size: 13px;
-    margin-bottom: 35px;
-}
-
-/* TITRES DE SECTIONS */
 
 h2 {
-    margin: 0 0 24px;
-    padding-bottom: 15px;
-    border-bottom: 1px solid #333;
-    font-family: Georgia, serif;
-    font-size: 22px;
-    font-weight: 400;
+    margin: 0 0 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 18px;
+    font-weight: 600;
 }
 
 h3 {
     font-size: 15px;
     font-weight: 600;
-    margin: 20px 0 12px;
 }
 
-/* BLOCS DU DOCUMENT */
+p,
+small {
+    color: var(--muted);
+}
+
+/* BLOCS */
 
 section,
 .card,
 .panel {
-    background: var(--papier);
-    border: 1px solid var(--ligne);
-    padding: 32px 36px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 28px;
     margin-bottom: 22px;
-    border-radius: 2px;
 }
 
 /* FORMULAIRES */
 
 form {
-    background: var(--papier);
-    border: 1px solid var(--ligne);
-    padding: 28px 32px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 25px;
     margin-bottom: 22px;
 }
-
-/* Formulaires deja places dans une section */
 
 section form,
 .card form,
 .panel form {
-    background: transparent;
     border: none;
     padding: 0;
     margin: 0;
@@ -105,54 +101,44 @@ section form,
 
 label {
     display: block;
-    margin: 0 0 7px;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.8px;
-    color: #555;
+    margin-bottom: 7px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 600;
 }
-
-/* CHAMPS */
 
 input,
 select,
 textarea {
-    display: block;
     width: 100%;
     min-height: 43px;
-    padding: 11px 12px;
-    margin-bottom: 19px;
-    background: #fff;
-    color: var(--texte);
-    border: 1px solid #c9c7c2;
-    border-radius: 0;
+    padding: 11px 13px;
+    margin-bottom: 17px;
+    background: var(--input);
+    color: var(--text);
+    border: 1px solid #424348;
+    border-radius: 5px;
     font: inherit;
-    font-size: 14px;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
     outline: none;
-    border-color: #222;
-    box-shadow: inset 0 -1px 0 #222;
+    border-color: #a1a1aa;
 }
 
 input::placeholder,
 textarea::placeholder {
-    color: #999;
+    color: #888891;
 }
 
-/* CASES A COCHER */
-
-input[type="checkbox"],
-input[type="radio"] {
-    display: inline-block;
+input[type="radio"],
+input[type="checkbox"] {
     width: auto;
     min-height: auto;
-    margin: 0 7px 0 0;
-    accent-color: #222;
+    margin-right: 7px;
+    accent-color: #e7e7e9;
 }
 
 /* BOUTONS */
@@ -163,23 +149,21 @@ input[type="submit"],
     display: inline-block;
     width: auto;
     min-height: 43px;
-    padding: 11px 22px;
-    background: #242424;
-    color: white;
-    border: 1px solid #242424;
-    border-radius: 0;
+    padding: 10px 20px;
+    background: var(--accent);
+    color: #161719;
+    border: 1px solid var(--accent);
+    border-radius: 5px;
     font-family: inherit;
-    font-size: 12px;
     font-weight: 600;
-    letter-spacing: 0.4px;
     cursor: pointer;
-    transition: background 0.15s ease;
+    transition: background 0.15s;
 }
 
 button:hover,
 input[type="submit"]:hover,
 .btn:hover {
-    background: #454545;
+    background: #fff;
 }
 
 button:disabled {
@@ -187,160 +171,117 @@ button:disabled {
     cursor: not-allowed;
 }
 
-/* TABLEAU BANCAIRE */
+/* TABLEAUX FINANCIERS */
 
 table {
     width: 100%;
     border-collapse: collapse;
-    background: white;
-    margin: 22px 0;
-    font-size: 12px;
+    margin-top: 20px;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 13px;
 }
 
 thead {
-    background: var(--clair);
+    background: #25262b;
 }
 
 th {
     padding: 14px 12px;
-    border-top: 1px solid #333;
-    border-bottom: 1px solid #333;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 0.6px;
-    text-transform: uppercase;
+    color: #b5b5bd;
     text-align: left;
-    color: #444;
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    border-bottom: 1px solid #55565c;
 }
 
 td {
-    padding: 13px 12px;
-    border-bottom: 1px solid #e7e5e1;
-    vertical-align: middle;
+    padding: 14px 12px;
+    border-bottom: 1px solid var(--border);
     font-variant-numeric: tabular-nums;
-}
-
-tbody tr:nth-child(even) {
-    background: #fafaf8;
 }
 
 tbody tr:hover {
-    background: #f1f0ed;
+    background: #25262b;
 }
 
-tbody tr:last-child td {
-    border-bottom: 1px solid #333;
-}
-
-/* COLONNES NUMERIQUES */
-
-td.num,
-th.num,
-td.numeric,
-th.numeric {
-    text-align: right;
-    font-variant-numeric: tabular-nums;
-}
-
-/* RECAPITULATIF FINANCIER */
+/* RESULTATS */
 
 .resultat,
 .result,
-.summary,
-.solde {
-    background: var(--clair);
-    border: 1px solid var(--ligne);
-    border-top: 2px solid #222;
-    padding: 24px 28px;
-    margin: 24px 0;
-    border-radius: 0;
+.solde,
+.summary {
+    background: #25262b;
+    border: 1px solid #424348;
+    border-radius: 6px;
+    padding: 24px;
+    margin: 20px 0;
 }
 
 .resultat strong,
 .result strong,
 .solde strong,
 .summary strong {
-    font-family: Georgia, serif;
-    font-size: 25px;
-    font-weight: 400;
-    letter-spacing: -0.5px;
-}
-
-/* TEXTES SECONDAIRES */
-
-p {
-    margin-top: 8px;
-}
-
-small,
-.muted,
-.help-text {
-    color: var(--gris);
-    font-size: 12px;
+    color: #fff;
+    font-size: 23px;
+    font-weight: 600;
 }
 
 /* MESSAGES */
 
 .error,
-.erreur {
-    padding: 14px 18px;
-    margin: 15px 0;
-    background: #f8f7f5;
-    border: 1px solid #bcb8b2;
-    border-left: 3px solid #333;
-}
-
+.erreur,
 .success,
 .succes {
-    padding: 14px 18px;
+    background: #25262b;
+    color: var(--text);
+    border: 1px solid #55565c;
+    border-radius: 5px;
+    padding: 13px 16px;
     margin: 15px 0;
-    background: #f8f7f5;
-    border: 1px solid var(--ligne);
 }
 
-/* SEPARATEURS */
+/* SEPARATEURS ET LIENS */
 
 hr {
     border: 0;
-    border-top: 1px solid var(--ligne);
-    margin: 30px 0;
+    border-top: 1px solid var(--border);
+    margin: 25px 0;
 }
 
-/* LIENS */
-
 a {
-    color: #222;
-    text-decoration: underline;
+    color: #ececef;
     text-underline-offset: 3px;
 }
 
 a:hover {
-    color: #666;
+    color: #fff;
 }
 
-/* MOBILE */
+/* AFFICHAGE MOBILE */
 
 @media (max-width: 768px) {
     body {
-        padding: 14px;
+        padding: 18px 12px;
     }
 
     h1 {
-        font-size: 29px;
-    }
-
-    h2 {
-        font-size: 20px;
+        font-size: 25px;
     }
 
     section,
     .card,
-    .panel {
-        padding: 20px 16px;
+    .panel,
+    form {
+        padding: 18px;
     }
 
-    form {
-        padding: 20px 16px;
+    section form,
+    .card form,
+    .panel form {
+        padding: 0;
     }
 
     table {
@@ -349,55 +290,59 @@ a:hover {
 
     th,
     td {
-        padding: 9px 6px;
-    }
-
-    button {
-        max-width: 100%;
+        padding: 9px 7px;
     }
 }
 
-/* IMPRESSION DU RELEVE */
+/* IMPRESSION EN NOIR ET BLANC */
 
 @media print {
-    body {
-        background: white;
-        padding: 0;
-        color: black;
+    html {
+        color-scheme: light;
     }
 
-    main,
-    .container {
-        max-width: 100%;
+    body {
+        background: #fff;
+        color: #000;
+        padding: 0;
     }
 
     section,
     .card,
-    .panel {
-        border: none;
-        padding: 15px 0;
-        box-shadow: none;
+    .panel,
+    form,
+    .resultat,
+    .result,
+    .solde,
+    .summary {
+        background: #fff;
+        color: #000;
+        border-color: #aaa;
+    }
+
+    h1,
+    h2,
+    h3,
+    p,
+    small,
+    label,
+    td,
+    th,
+    table,
+    strong {
+        color: #000 !important;
+    }
+
+    thead,
+    tbody tr,
+    input,
+    select {
+        background: #fff !important;
+        color: #000 !important;
     }
 
     button,
     input[type="submit"] {
         display: none;
-    }
-
-    table {
-        page-break-inside: auto;
-    }
-
-    tr {
-        page-break-inside: avoid;
-    }
-
-    thead {
-        display: table-header-group;
-    }
-}
-
-    thead {
-        display: table-header-group;
     }
 }
