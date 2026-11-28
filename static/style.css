@@ -396,3 +396,8 @@ a:hover {
         display: table-header-group;
     }
 }
+
+    thead {
+        display: table-header-group;
+    }
+}
