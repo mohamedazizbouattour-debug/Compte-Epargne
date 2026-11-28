@@ -1,14 +1,17 @@
 
-/* COMPTE D'EPARGNE - DARK BANKING */
+/* ==========================================
+   COMPTE D'EPARGNE - GRAPHITE MODERNE
+   ========================================== */
 
 :root {
-    --bg: #101113;
-    --panel: #1c1d21;
-    --input: #25262b;
-    --border: #35363b;
-    --text: #f1f1f2;
-    --muted: #a1a1aa;
-    --accent: #e7e7e9;
+    --fond: #141414;
+    --panneau: #202020;
+    --panneau-clair: #292929;
+    --champ: #303030;
+    --bordure: #3c3c3c;
+    --texte: #f2f2f2;
+    --secondaire: #a5a5a5;
+    --accent: #eeeeee;
 }
 
 * {
@@ -21,124 +24,156 @@ html {
 
 body {
     margin: 0;
-    padding: 40px 24px;
-    background: var(--bg);
-    color: var(--text);
+    padding: 35px 24px;
+    background: var(--fond);
+    color: var(--texte);
     font-family: "Segoe UI", Arial, sans-serif;
     font-size: 14px;
     line-height: 1.6;
 }
 
-/* STRUCTURE */
+/* STRUCTURE PRINCIPALE */
 
-main,
-.container {
+.container,
+main {
+    width: 100%;
     max-width: 1150px;
     margin: 0 auto;
 }
 
+/* EN-TETE */
+
 header {
-    margin-bottom: 30px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--border);
+    padding: 20px 0 28px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid var(--bordure);
 }
 
 h1 {
-    margin: 0 0 6px;
-    color: #fff;
-    font-size: 30px;
-    font-weight: 600;
-    letter-spacing: -0.8px;
+    margin: 0 0 8px;
+    color: #ffffff;
+    font-size: 32px;
+    font-weight: 650;
+    letter-spacing: -1px;
 }
 
 h2 {
     margin: 0 0 22px;
     padding-bottom: 14px;
-    border-bottom: 1px solid var(--border);
-    font-size: 18px;
+    color: #f3f3f3;
+    font-size: 19px;
     font-weight: 600;
+    border-bottom: 1px solid var(--bordure);
 }
 
 h3 {
-    font-size: 15px;
+    margin: 15px 0;
+    font-size: 16px;
     font-weight: 600;
 }
 
-p,
-small {
-    color: var(--muted);
+p {
+    color: var(--secondaire);
 }
 
-/* BLOCS */
+/* PANNEAUX */
 
 section,
 .card,
 .panel {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    background: var(--panneau);
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
     padding: 28px;
-    margin-bottom: 22px;
+    margin-bottom: 24px;
 }
 
 /* FORMULAIRES */
 
 form {
-    background: var(--panel);
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    background: var(--panneau);
+    border: 1px solid var(--bordure);
+    border-radius: 12px;
     padding: 25px;
-    margin-bottom: 22px;
+    margin-bottom: 24px;
 }
 
 section form,
 .card form,
 .panel form {
+    background: transparent;
     border: none;
+    border-radius: 0;
     padding: 0;
     margin: 0;
 }
 
 label {
     display: block;
-    margin-bottom: 7px;
-    color: var(--muted);
+    margin-bottom: 8px;
+    color: #bbbbbb;
     font-size: 12px;
     font-weight: 600;
+    letter-spacing: 0.2px;
 }
+
+/* CHAMPS DE SAISIE */
 
 input,
 select,
 textarea {
+    display: block;
     width: 100%;
-    min-height: 43px;
-    padding: 11px 13px;
-    margin-bottom: 17px;
-    background: var(--input);
-    color: var(--text);
-    border: 1px solid #424348;
-    border-radius: 5px;
-    font: inherit;
+    min-height: 46px;
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    background: var(--champ);
+    color: #ffffff;
+    border: 1px solid #484848;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    transition: border-color 0.2s,
+                background 0.2s;
+}
+
+input:hover,
+select:hover,
+textarea:hover {
+    border-color: #666666;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
     outline: none;
-    border-color: #a1a1aa;
+    background: #353535;
+    border-color: #dddddd;
 }
 
 input::placeholder,
 textarea::placeholder {
-    color: #888891;
+    color: #999999;
 }
 
-input[type="radio"],
-input[type="checkbox"] {
+/* RADIO ET CHECKBOX */
+
+input[type="checkbox"],
+input[type="radio"] {
+    display: inline-block;
     width: auto;
     min-height: auto;
-    margin-right: 7px;
-    accent-color: #e7e7e9;
+    margin: 0 8px 0 0;
+    accent-color: #eeeeee;
+}
+
+label:has(input[type="checkbox"]),
+label:has(input[type="radio"]) {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-right: 16px;
+    cursor: pointer;
 }
 
 /* BOUTONS */
@@ -148,22 +183,33 @@ input[type="submit"],
 .btn {
     display: inline-block;
     width: auto;
-    min-height: 43px;
-    padding: 10px 20px;
-    background: var(--accent);
-    color: #161719;
-    border: 1px solid var(--accent);
-    border-radius: 5px;
+    min-height: 45px;
+    padding: 11px 22px;
+    margin: 4px 6px 4px 0;
+    background: #eeeeee;
+    color: #171717;
+    border: 1px solid #eeeeee;
+    border-radius: 7px;
     font-family: inherit;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 650;
+    text-align: center;
+    text-decoration: none;
     cursor: pointer;
-    transition: background 0.15s;
+    transition: background 0.2s,
+                transform 0.15s;
 }
 
 button:hover,
 input[type="submit"]:hover,
 .btn:hover {
-    background: #fff;
+    background: #cccccc;
+    border-color: #cccccc;
+}
+
+button:active,
+.btn:active {
+    transform: translateY(1px);
 }
 
 button:disabled {
@@ -171,62 +217,111 @@ button:disabled {
     cursor: not-allowed;
 }
 
-/* TABLEAUX FINANCIERS */
+/* BOUTONS SECONDAIRES */
+
+.btn-secondary,
+button.secondary {
+    background: transparent;
+    color: #eeeeee;
+    border: 1px solid #666666;
+}
+
+.btn-secondary:hover,
+button.secondary:hover {
+    background: #383838;
+    color: #ffffff;
+}
+
+/* TABLEAU FINANCIER */
 
 table {
     width: 100%;
-    border-collapse: collapse;
-    margin-top: 20px;
-    background: var(--panel);
-    color: var(--text);
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 20px 0;
+    background: #252525;
+    border: 1px solid var(--bordure);
+    border-radius: 9px;
+    overflow: hidden;
+    color: var(--texte);
     font-size: 13px;
 }
 
 thead {
-    background: #25262b;
+    background: #303030;
 }
 
 th {
-    padding: 14px 12px;
-    color: #b5b5bd;
+    padding: 15px 13px;
     text-align: left;
+    color: #bcbcbc;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 650;
     text-transform: uppercase;
-    letter-spacing: 0.4px;
-    border-bottom: 1px solid #55565c;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid #4c4c4c;
 }
 
 td {
-    padding: 14px 12px;
-    border-bottom: 1px solid var(--border);
+    padding: 15px 13px;
+    color: #eeeeee;
+    border-bottom: 1px solid #383838;
     font-variant-numeric: tabular-nums;
 }
 
-tbody tr:hover {
-    background: #25262b;
+tbody tr:nth-child(even) {
+    background: #292929;
 }
 
-/* RESULTATS */
+tbody tr:hover {
+    background: #363636;
+}
+
+tbody tr:last-child td {
+    border-bottom: none;
+}
+
+td.num,
+th.num,
+td.numeric,
+th.numeric {
+    text-align: right;
+}
+
+/* BLOCS DE RESULTATS */
 
 .resultat,
 .result,
 .solde,
-.summary {
-    background: #25262b;
-    border: 1px solid #424348;
-    border-radius: 6px;
-    padding: 24px;
-    margin: 20px 0;
+.summary,
+.balance {
+    background: var(--panneau-clair);
+    border: 1px solid #444444;
+    border-radius: 10px;
+    padding: 25px 28px;
+    margin: 22px 0;
 }
 
 .resultat strong,
 .result strong,
 .solde strong,
-.summary strong {
-    color: #fff;
-    font-size: 23px;
-    font-weight: 600;
+.summary strong,
+.balance strong {
+    display: inline-block;
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 650;
+    letter-spacing: -0.5px;
+    font-variant-numeric: tabular-nums;
+}
+
+/* TEXTES SECONDAIRES */
+
+small,
+.muted,
+.help-text {
+    color: var(--secondaire);
+    font-size: 12px;
 }
 
 /* MESSAGES */
@@ -234,41 +329,74 @@ tbody tr:hover {
 .error,
 .erreur,
 .success,
-.succes {
-    background: #25262b;
-    color: var(--text);
-    border: 1px solid #55565c;
-    border-radius: 5px;
-    padding: 13px 16px;
-    margin: 15px 0;
+.succes,
+.message {
+    padding: 14px 18px;
+    margin: 16px 0;
+    background: #292929;
+    color: #eeeeee;
+    border: 1px solid #505050;
+    border-radius: 8px;
 }
 
-/* SEPARATEURS ET LIENS */
+/* SEPARATEURS */
 
 hr {
-    border: 0;
-    border-top: 1px solid var(--border);
-    margin: 25px 0;
+    border: none;
+    border-top: 1px solid var(--bordure);
+    margin: 26px 0;
 }
 
+/* LIENS */
+
 a {
-    color: #ececef;
-    text-underline-offset: 3px;
+    color: #eeeeee;
+    text-decoration-color: #777777;
+    text-underline-offset: 4px;
 }
 
 a:hover {
-    color: #fff;
+    color: #ffffff;
+    text-decoration-color: #ffffff;
 }
 
-/* AFFICHAGE MOBILE */
+/* BARRE DE DEFILEMENT */
+
+::-webkit-scrollbar {
+    width: 9px;
+    height: 9px;
+}
+
+::-webkit-scrollbar-track {
+    background: #171717;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #4a4a4a;
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #666666;
+}
+
+/* ADAPTATION MOBILE */
 
 @media (max-width: 768px) {
     body {
         padding: 18px 12px;
     }
 
+    header {
+        padding: 12px 0 20px;
+    }
+
     h1 {
-        font-size: 25px;
+        font-size: 26px;
+    }
+
+    h2 {
+        font-size: 17px;
     }
 
     section,
@@ -276,6 +404,7 @@ a:hover {
     .panel,
     form {
         padding: 18px;
+        border-radius: 9px;
     }
 
     section form,
@@ -284,17 +413,31 @@ a:hover {
         padding: 0;
     }
 
+    input,
+    select,
+    textarea {
+        font-size: 16px;
+    }
+
     table {
-        font-size: 11px;
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+        font-size: 12px;
     }
 
     th,
     td {
-        padding: 9px 7px;
+        padding: 11px 10px;
+    }
+
+    button,
+    input[type="submit"] {
+        max-width: 100%;
     }
 }
 
-/* IMPRESSION EN NOIR ET BLANC */
+/* IMPRESSION */
 
 @media print {
     html {
@@ -302,11 +445,12 @@ a:hover {
     }
 
     body {
-        background: #fff;
-        color: #000;
+        background: white;
+        color: black;
         padding: 0;
     }
 
+    header,
     section,
     .card,
     .panel,
@@ -314,35 +458,50 @@ a:hover {
     .resultat,
     .result,
     .solde,
-    .summary {
-        background: #fff;
-        color: #000;
-        border-color: #aaa;
+    .summary,
+    .balance {
+        background: white !important;
+        color: black !important;
+        border-color: #cccccc;
+        box-shadow: none;
     }
 
     h1,
     h2,
     h3,
     p,
-    small,
     label,
+    small,
+    strong,
     td,
-    th,
-    table,
-    strong {
-        color: #000 !important;
+    th {
+        color: black !important;
     }
 
+    table,
     thead,
-    tbody tr,
-    input,
-    select {
-        background: #fff !important;
-        color: #000 !important;
+    tbody tr {
+        background: white !important;
+        color: black !important;
+    }
+
+    th,
+    td {
+        border-color: #cccccc;
     }
 
     button,
-    input[type="submit"] {
+    input[type="submit"],
+    .btn {
         display: none;
     }
+
+    tr {
+        page-break-inside: avoid;
+    }
+
+    thead {
+        display: table-header-group;
+    }
 }
+
