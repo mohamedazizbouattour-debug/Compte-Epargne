@@ -1,7 +1,7 @@
 """Moteur du compte d'epargne, inspire du programme original.
 
 Convention: base 360, taux annuel en %, retenue de 20 % sur les interets,
-capitalisation a la fin de chaque trimestre. Les dates sont des dates-valeur.
+capitalisation a la fin de chaque trimestre. Les dates saisies sont des dates d'operation; la date de valeur est calculee.
 Le calcul utilise les jours calendaires ecoules entre deux dates (debut exclu,
 fin incluse); une operation a la date de cloture du trimestre intervient
 apres sa capitalisation. A verifier avec l'enonce du professeur.
@@ -65,14 +65,15 @@ def decaler_ouvrable(d, direction, feries_supplementaires=None, samedi_ferme=Fal
 
 
 def operation_date_valeur(date_operation, montant, mode_auto, feries, samedi_ferme):
-    """La date saisie est la date de valeur proposee.
+    """Date de valeur : +7 jours pour un versement, -7 pour un retrait.
 
-    Si elle est feriee ou non ouvrable, on avance jour apres jour
-    jusqu'au premier jour ouvrable, pour versement ET retrait.
+    Si le resultat est un dimanche ou un jour ferie, on avance jusqu'au
+    premier jour autorise. Le samedi reste ouvrable. Le nombre de jours
+    d'interet continue a utiliser les jours calendaires.
     """
-    valeur = date_operation
+    valeur = date_operation + timedelta(days=7 if montant > 0 else -7)
     for _ in range(370):
-        if jour_ouvrable(valeur, feries, samedi_ferme):
+        if jour_ouvrable(valeur, feries, samedi_ferme=False):
             return valeur
         valeur += timedelta(days=1)
     raise ValueError("Impossible de trouver un jour ouvrable")
@@ -90,25 +91,7 @@ class Ligne:
     retenue: float = 0.0
     interet_net: float = 0.0
 
-from datetime import datetime, timedelta
 
-def calculer_date_valeur(date_operation, type_operation, jours_feries):
-    date = datetime.strptime(date_operation, "%Y-%m-%d").date()
-
-    if type_operation == "V":
-        date += timedelta(days=7)
-
-    elif type_operation == "R":
-        date -= timedelta(days=7)
-
-    else:
-        raise ValueError("Type d'opération invalide")
-
-    # Reporter les dimanches et les jours fériés
-    while date.weekday() == 6 or date in jours_feries:
-        date += timedelta(days=1)
-
-    return date.strftime("%Y-%m-%d")
 def fin_trimestre(d: date) -> date:
     mois = ((d.month - 1) // 3 + 1) * 3
     if mois == 12:
@@ -117,7 +100,7 @@ def fin_trimestre(d: date) -> date:
 
 
 def simuler(operations, taux, date_cloture=None, mode_auto=True, feries=None, samedi_ferme=False):
-    """Recalcule le compte et avance toute date-valeur non ouvrable."""
+    """Recalcule le compte avec dates de valeur +/- 7 jours et report des feries."""
     taux = float(taux)
     if not isfinite(taux) or not 0 <= taux <= 100:
         raise ValueError("Le taux doit etre compris entre 0 et 100 %.")
