@@ -90,7 +90,25 @@ class Ligne:
     retenue: float = 0.0
     interet_net: float = 0.0
 
+from datetime import datetime, timedelta
 
+def calculer_date_valeur(date_operation, type_operation, jours_feries):
+    date = datetime.strptime(date_operation, "%Y-%m-%d").date()
+
+    if type_operation == "V":
+        date += timedelta(days=7)
+
+    elif type_operation == "R":
+        date -= timedelta(days=7)
+
+    else:
+        raise ValueError("Type d'opération invalide")
+
+    # Reporter les dimanches et les jours fériés
+    while date.weekday() == 6 or date in jours_feries:
+        date += timedelta(days=1)
+
+    return date.strftime("%Y-%m-%d")
 def fin_trimestre(d: date) -> date:
     mois = ((d.month - 1) // 3 + 1) * 3
     if mois == 12:
